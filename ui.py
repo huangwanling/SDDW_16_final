@@ -5,6 +5,8 @@ import service
 def build_app():
     with gr.Blocks(title="AI 社團活動報名系統") as demo:
         gr.Markdown("# AI 社團活動報名系統")
+        gr.Markdown("使用說明：輸入姓名與一句話即可報名，也能查詢各社團剩餘名額或用編號取消報名。")
+
 
         with gr.Tab("報名"):
             name_in = gr.Textbox(label="姓名")
