@@ -35,7 +35,7 @@ def register_activity(name: str, message: str, db_path: str = DB_PATH, ai_fn=cal
         return f"{club} 只剩 {remaining} 個名額。"
 
     reg_id = repository.add_registration(clean_name, club, count, db_path)
-    return f"已報名 {club}，共 {count} 人，報名編號 {reg_id}。"
+    return f"已報名 {club}，共 {count} 人，報名編號 {reg_id}。活動前一天會寄提醒信。"
 
 
 def list_club_quotas(db_path: str = DB_PATH) -> list[list]:
