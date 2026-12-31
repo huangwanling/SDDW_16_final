@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 社團活動報名系統</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>AI 社團活動報名系統</h1>
+    <p>使用說明：輸入姓名與一句話即可報名，也能查詢各社團剩餘名額或用編號取消報名。</p>
+    <p id="status" role="status">系統載入中，第一次開啟需要幾秒鐘…</p>
+
+    <fieldset id="app" disabled>
+      <section>
+        <h2>報名</h2>
+        <form id="register-form">
+          <label for="name">姓名</label>
+          <input id="name" autocomplete="off">
+          <label for="message">報名內容</label>
+          <textarea id="message" rows="2" placeholder="例如：我想報名吉他社，我們 2 個人"></textarea>
+          <details>
+            <summary>使用真正的 AI（選填）</summary>
+            <label for="api-key">Groq API key</label>
+            <input id="api-key" type="password" autocomplete="off">
+            <p class="note">沒有填寫時使用示範模式，以關鍵字判斷社團和人數。key 只會直接傳給 Groq，不會儲存，重新整理後就會清除。</p>
+          </details>
+          <button>送出報名</button>
+        </form>
+        <output id="register-result"></output>
+      </section>
+
+      <section>
+        <h2>各社團名額</h2>
+        <table>
+          <thead><tr><th scope="col">社團</th><th scope="col">已報名人數</th><th scope="col">剩餘名額</th></tr></thead>
+          <tbody id="quota-body"></tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>取消報名</h2>
+        <form id="cancel-form">
+          <label for="reg-id">報名編號</label>
+          <input id="reg-id" inputmode="numeric" autocomplete="off">
+          <button>取消報名</button>
+        </form>
+        <output id="cancel-result"></output>
+      </section>
+    </fieldset>
+
+    <p class="note">這是靜態網頁版，報名資料存在你目前使用的瀏覽器，不會和其他人同步。</p>
+  </main>
+</body>
+</html>
