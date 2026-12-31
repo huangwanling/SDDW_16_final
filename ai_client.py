@@ -38,6 +38,7 @@ def call_groq_ai(message: str) -> str:
     prompt = (
         f"社團清單：{', '.join(CLUBS)}。"
         f"請只回傳一行格式：社團|人數（例如 吉他社|2），人數需為 {MIN_PEOPLE}-{MAX_PEOPLE} 的整數；"
+        "沒有寫人數時，人數為 1。"
         "若無法判斷社團請回 未知|0。"
     )
     payload = {
